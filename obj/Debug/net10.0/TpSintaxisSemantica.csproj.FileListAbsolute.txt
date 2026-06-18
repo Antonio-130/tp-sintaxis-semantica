@@ -1,0 +1,14 @@
+C:\Users\Admin\dev\tp-sintaxis-semantica\bin\Debug\net10.0\TpSintaxisSemantica.exe
+C:\Users\Admin\dev\tp-sintaxis-semantica\bin\Debug\net10.0\TpSintaxisSemantica.deps.json
+C:\Users\Admin\dev\tp-sintaxis-semantica\bin\Debug\net10.0\TpSintaxisSemantica.runtimeconfig.json
+C:\Users\Admin\dev\tp-sintaxis-semantica\bin\Debug\net10.0\TpSintaxisSemantica.dll
+C:\Users\Admin\dev\tp-sintaxis-semantica\bin\Debug\net10.0\TpSintaxisSemantica.pdb
+C:\Users\Admin\dev\tp-sintaxis-semantica\obj\Debug\net10.0\TpSintaxisSemantica.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\dev\tp-sintaxis-semantica\obj\Debug\net10.0\TpSintaxisSemantica.AssemblyInfoInputs.cache
+C:\Users\Admin\dev\tp-sintaxis-semantica\obj\Debug\net10.0\TpSintaxisSemantica.AssemblyInfo.cs
+C:\Users\Admin\dev\tp-sintaxis-semantica\obj\Debug\net10.0\TpSintaxisSemantica.csproj.CoreCompileInputs.cache
+C:\Users\Admin\dev\tp-sintaxis-semantica\obj\Debug\net10.0\TpSintaxisSemantica.dll
+C:\Users\Admin\dev\tp-sintaxis-semantica\obj\Debug\net10.0\refint\TpSintaxisSemantica.dll
+C:\Users\Admin\dev\tp-sintaxis-semantica\obj\Debug\net10.0\TpSintaxisSemantica.pdb
+C:\Users\Admin\dev\tp-sintaxis-semantica\obj\Debug\net10.0\TpSintaxisSemantica.genruntimeconfig.cache
+C:\Users\Admin\dev\tp-sintaxis-semantica\obj\Debug\net10.0\ref\TpSintaxisSemantica.dll
