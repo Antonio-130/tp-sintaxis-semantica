@@ -100,7 +100,7 @@ namespace TpSintaxisSemantica
 
                 ConsoleHelper.WriteCentered("Ingrese la cadena a evaluar:", ConsoleColor.Cyan);
                 
-                // Centramos la lectura del cursor para la entrada de texto
+                // centramos la lectura del cursor para la entrada de texto
                 int windowWidth = Console.WindowWidth;
                 if (windowWidth <= 0) windowWidth = 80;
                 int inputStartCol = (windowWidth - 30) / 2;
@@ -110,7 +110,7 @@ namespace TpSintaxisSemantica
                 string input = Console.ReadLine() ?? "";
 
                 ConsoleHelper.WriteCentered("\nProcesando...", ConsoleColor.DarkGray);
-                Thread.Sleep(400); // Pequeño delay de transición para mayor realismo
+                Thread.Sleep(400); // pequeño delay de transición para mayor "realismo", en verdad es todo al instante
                 
                 bool isRecognized = automaton.Recognize(input);
 
@@ -128,7 +128,7 @@ namespace TpSintaxisSemantica
 
                 ConsoleHelper.WriteCentered("¿Desea evaluar otra cadena con este autómata? (S/N) [S]: ", ConsoleColor.Cyan);
                 
-                // Usamos ReadKey para continuar o salir fluidamente
+                // usamos ReadKey para continuar o salir fluidamente
                 ConsoleKeyInfo keyInfo = Console.ReadKey(true);
                 if (keyInfo.Key == ConsoleKey.N)
                 {

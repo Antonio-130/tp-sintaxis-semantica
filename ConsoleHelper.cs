@@ -3,20 +3,25 @@ using System.Threading;
 
 namespace TpSintaxisSemantica
 {
+    // colorcitos y mas colorcitos :D
+    // mucha ayuda de stackOverflow
     public static class ConsoleHelper
     {
         private const int TargetWidth = 80;
 
-        // Escribe una línea de texto centrada en la consola
+        // escribe una linea de texto centrada en la consola
         public static void WriteCentered(string text, ConsoleColor color = ConsoleColor.White)
         {
             Console.ForegroundColor = color;
             int windowWidth = Console.WindowWidth;
+            // no puede ser un ancho menor a cero
             if (windowWidth <= 0) windowWidth = TargetWidth;
 
+            // todas las lineas
             string[] lines = text.Split('\n');
             foreach (var line in lines)
             {
+                // padding para mas estetica, que no se pegue a los bordes
                 int pad = (windowWidth - line.Length) / 2;
                 if (pad > 0)
                 {
@@ -27,24 +32,26 @@ namespace TpSintaxisSemantica
             Console.ResetColor();
         }
 
-        // Dibuja el borde superior de una caja centrada
+        // dibuja el borde superior de una caja centrada
         public static void DrawBoxHeader(string title, ConsoleColor color = ConsoleColor.Cyan)
         {
             Console.ForegroundColor = color;
             int windowWidth = Console.WindowWidth;
+            // no puede ser un ancho menor a cero
             if (windowWidth <= 0) windowWidth = TargetWidth;
 
             int boxWidth = Math.Min(60, windowWidth - 4);
             int pad = (windowWidth - boxWidth) / 2;
             string padding = pad > 0 ? new string(' ', pad) : "";
 
-            // Borde superior
+            // borde superior
+            // si se borra un simbolo, (Windows + .) para ponerlo otra vez
             Console.Write(padding);
             Console.Write("╔");
             Console.Write(new string('═', boxWidth - 2));
             Console.WriteLine("╗");
 
-            // Título si existe
+            // titulo si existe
             if (!string.IsNullOrEmpty(title))
             {
                 Console.Write(padding);
@@ -59,7 +66,7 @@ namespace TpSintaxisSemantica
                 Console.Write(new string(' ', titlePadRight));
                 Console.WriteLine("║");
 
-                // Línea divisoria interna
+                // linea divisoria interna
                 Console.Write(padding);
                 Console.Write("╠");
                 Console.Write(new string('═', boxWidth - 2));
@@ -68,7 +75,7 @@ namespace TpSintaxisSemantica
             Console.ResetColor();
         }
 
-        // Dibuja un bloque de texto que se ajusta automáticamente al ancho de la caja
+        // dibuja un bloque de texto que se ajusta automaticamente al ancho de la caja
         public static void WriteInBox(string text, ConsoleColor textColor = ConsoleColor.White, ConsoleColor borderColor = ConsoleColor.Cyan, bool centerText = false)
         {
             int windowWidth = Console.WindowWidth;
@@ -79,7 +86,7 @@ namespace TpSintaxisSemantica
             string padding = pad > 0 ? new string(' ', pad) : "";
             int maxTextLen = boxWidth - 4;
 
-            // Dividimos el texto en líneas ajustadas al ancho de la caja
+            // dividimos el texto en lineas ajustadas al ancho de la caja
             string[] wrappedLines = WrapText(text, maxTextLen);
 
             foreach (string line in wrappedLines)
@@ -108,7 +115,7 @@ namespace TpSintaxisSemantica
             Console.ResetColor();
         }
 
-        // Divide un texto en líneas cortas que no exceden el ancho máximo, sin cortar palabras.
+        // divide un texto en lineas cortas que no exceden el ancho maximo, sin cortar palabras.
         private static string[] WrapText(string text, int maxLength)
         {
             if (string.IsNullOrEmpty(text))
@@ -116,7 +123,7 @@ namespace TpSintaxisSemantica
                 return new string[] { "" };
             }
 
-            // Si el texto ya cabe, lo devolvemos inmediatamente
+            // si el texto ya entra, lo devolvemos inmediatamente
             if (text.Length <= maxLength)
             {
                 return new string[] { text };
@@ -151,7 +158,7 @@ namespace TpSintaxisSemantica
                 lineCount++;
             }
 
-            // Copiamos al arreglo definitivo de tamaño exacto
+            // copiamos al arreglo definitivo de tamaño exacto
             string[] finalLines = new string[lineCount];
             for (int i = 0; i < lineCount; i++)
             {
@@ -161,7 +168,7 @@ namespace TpSintaxisSemantica
             return finalLines;
         }
 
-        // Dibuja el borde inferior de una caja centrada
+        // dibuja el borde inferior de una caja centrada
         public static void DrawBoxFooter(ConsoleColor color = ConsoleColor.Cyan)
         {
             Console.ForegroundColor = color;
@@ -179,7 +186,8 @@ namespace TpSintaxisSemantica
             Console.ResetColor();
         }
 
-        // Muestra la animación de entrada con el logo ASCII y la barra de progreso
+        // muestra la animacion de entrada con el logo ASCII y la barra de progreso
+        // se puede usar alguna pagina para generar el ASCII
         public static void ShowIntro()
         {
             Console.Clear();
@@ -208,7 +216,7 @@ namespace TpSintaxisSemantica
             Console.Clear();
         }
 
-        // Dibuja una barra de carga animada
+        // dibuja una barra de carga animada
         private static void DrawProgressBar(int durationMs)
         {
             int windowWidth = Console.WindowWidth;
@@ -224,6 +232,7 @@ namespace TpSintaxisSemantica
             for (int i = 0; i <= steps; i++)
             {
                 int filledWidth = (i * barWidth) / 100;
+                // estos simbolos █, ░ mejor encontrarlos en la web
                 string filled = new string('█', filledWidth);
                 string empty = new string('░', barWidth - filledWidth);
 

@@ -1,6 +1,8 @@
 using System;
 using TpSintaxisSemantica;
 
+// se usan comandos de orden superior, sin el Program()
+
 if (args.Length > 0 && (args[0] == "--test" || args[0] == "-t"))
 {
     AutomatonTester.RunTests();

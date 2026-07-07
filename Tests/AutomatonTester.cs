@@ -2,6 +2,8 @@ using System;
 
 namespace TpSintaxisSemantica
 {
+
+    // clase para probar los automatas, con cadenas de prueba (derivaciones)
     public static class AutomatonTester
     {
         public static void RunTests()
@@ -21,6 +23,7 @@ namespace TpSintaxisSemantica
             Console.WriteLine($"\nResultado de las pruebas: {(allPassed ? "TODAS PASARON" : "HUBO FALLAS")}");
         }
 
+        // se usa la interfaz para funcione de "manera generica" (binding dinamico)
         private static bool TestAutomaton(IAutomaton automaton, (string Input, bool Expected)[] testCases)
         {
             bool automatonPassed = true;
