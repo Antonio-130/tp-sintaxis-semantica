@@ -115,6 +115,38 @@ namespace TpSintaxisSemantica
             Console.ResetColor();
         }
 
+        // escribe una opcion de menu dentro de la caja
+        // la opcion seleccionada lleva un triangulo a la izquierda y el texto subrayado
+        public static void WriteMenuOption(string text, bool selected, ConsoleColor borderColor = ConsoleColor.Cyan)
+        {
+            int windowWidth = Console.WindowWidth;
+            if (windowWidth <= 0) windowWidth = TargetWidth;
+
+            int boxWidth = Math.Min(60, windowWidth - 4);
+            int pad = (windowWidth - boxWidth) / 2;
+            string padding = pad > 0 ? new string(' ', pad) : "";
+            int maxTextLen = boxWidth - 4;
+
+            string prefix = selected ? "  ► " : "    ";
+            // el subrayado se logra con secuencias ANSI que no ocupan ancho visible,
+            // por eso el relleno se calcula solo con el texto y el prefijo
+            int fill = maxTextLen - prefix.Length - text.Length;
+            if (fill < 0) fill = 0;
+
+            Console.ForegroundColor = borderColor;
+            Console.Write(padding);
+            Console.Write("║ ");
+            Console.ForegroundColor = selected ? ConsoleColor.DarkYellow : ConsoleColor.Yellow;
+            Console.Write(prefix);
+            // \x1b[1m activa la negrita y \x1b[22m la apaga
+            // \x1b[4m activa el subrayado y \x1b[24m lo apaga
+            Console.Write(selected ? $"\x1b[1m\x1b[4m{text}\x1b[22m\x1b[24m" : text);
+            Console.Write(new string(' ', fill));
+            Console.ForegroundColor = borderColor;
+            Console.WriteLine(" ║");
+            Console.ResetColor();
+        }
+
         // divide un texto en lineas cortas que no exceden el ancho maximo, sin cortar palabras.
         private static string[] WrapText(string text, int maxLength)
         {
@@ -186,6 +218,57 @@ namespace TpSintaxisSemantica
             Console.ResetColor();
         }
 
+        // dibuja el logo en bloques con una sombra desplazada abajo a la derecha (efecto 3d)
+        // la sombra se genera sola: donde hay un espacio pero arriba a la izquierda
+        // habia un bloque, se dibuja un ░ en el color de sombra
+        public static void WriteLogoWithShadow(string logo, ConsoleColor logoColor = ConsoleColor.Cyan, ConsoleColor shadowColor = ConsoleColor.DarkGray)
+        {
+            string[] lines = logo.Split('\n');
+
+            // ancho maximo de todas las lineas para tratar el logo como una grilla
+            int width = 0;
+            foreach (string line in lines)
+            {
+                if (line.Length > width) width = line.Length;
+            }
+
+            int windowWidth = Console.WindowWidth;
+            if (windowWidth <= 0) windowWidth = TargetWidth;
+
+            // un mismo padding para todas las filas, contando la columna extra de sombra
+            int pad = (windowWidth - (width + 1)) / 2;
+            string padding = pad > 0 ? new string(' ', pad) : "";
+
+            // recorremos una fila y una columna de mas para que entre la sombra
+            for (int row = 0; row <= lines.Length; row++)
+            {
+                string current = row < lines.Length ? lines[row].PadRight(width) : new string(' ', width);
+                string above = row > 0 ? lines[row - 1].PadRight(width) : new string(' ', width);
+
+                Console.Write(padding);
+                for (int col = 0; col <= width; col++)
+                {
+                    char c = col < width ? current[col] : ' ';
+                    if (c == '█')
+                    {
+                        Console.ForegroundColor = logoColor;
+                        Console.Write('█');
+                    }
+                    else if (col > 0 && above[col - 1] == '█')
+                    {
+                        Console.ForegroundColor = shadowColor;
+                        Console.Write('░');
+                    }
+                    else
+                    {
+                        Console.Write(' ');
+                    }
+                }
+                Console.WriteLine();
+            }
+            Console.ResetColor();
+        }
+
         // muestra la animacion de entrada con el logo ASCII y la barra de progreso
         // se puede usar alguna pagina para generar el ASCII
         public static void ShowIntro()
@@ -193,19 +276,23 @@ namespace TpSintaxisSemantica
             Console.Clear();
             Console.CursorVisible = false;
 
-            string asciiLogo = 
-                "    _   _   _ _____ ___  __  __   _ _____ _   ___ \n" +
-                "   /_\\ | | | |_   _/ _ \\|  \\/  | /_\\_   _/_\\ / __|\n" +
-                "  / _ \\| |_| | | || (_) | |\\/| |/ _ \\| |/ _ \\\\__ \\\n" +
-                " /_/ \\_\\\\___/  |_| \\___/|_|  |_/_/ \\_\\_/_/ \\_\\___/\n" +
+            // la parte de UTN lleva espacios a la izquierda para quedar centrada
+            // respecto del bloque de arriba, asi todo el logo es una sola grilla
+            string asciiLogo =
+                " ████  ██  ██ ██████  ████  ██    ██  ████  ██████  ████   █████\n" +
+                "██  ██ ██  ██   ██   ██  ██ ███  ███ ██  ██   ██   ██  ██ ██    \n" +
+                "██████ ██  ██   ██   ██  ██ ██ ██ ██ ██████   ██   ██████  ████ \n" +
+                "██  ██ ██  ██   ██   ██  ██ ██    ██ ██  ██   ██   ██  ██     ██\n" +
+                "██  ██  ████    ██    ████  ██    ██ ██  ██   ██   ██  ██ █████ \n" +
                 "\n" +
-                "                  _   _ _____ _  _ \n" +
-                "                 | | | |_   _| \\| |\n" +
-                "                 | |_| | | | | . ` |\n" +
-                "                  \\___/  |_| |_|\\_|\n";
+                "                     ██  ██ ██████ ██   ██\n" +
+                "                     ██  ██   ██   ███  ██\n" +
+                "                     ██  ██   ██   ██ █ ██\n" +
+                "                     ██  ██   ██   ██  ███\n" +
+                "                      ████    ██   ██   ██\n";
 
             Console.WriteLine("\n\n");
-            WriteCentered(asciiLogo, ConsoleColor.Cyan);
+            WriteLogoWithShadow(asciiLogo, ConsoleColor.Cyan, ConsoleColor.DarkGray);
             Console.WriteLine("\n");
             WriteCentered("Cargando el sistema de reconocimiento...", ConsoleColor.DarkGray);
             Console.WriteLine();

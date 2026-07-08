@@ -4,7 +4,7 @@ namespace TpSintaxisSemantica
     {
         public L5Automaton() : base(
             name: "Autómata 3 (L₅ = aⁿ · w)",
-            description: "Reconoce cadenas que comienzan con cero o más 'a's, seguidas de una secuencia de 'b's y 'c's con una cantidad impar de 'c's (sólo minúsculas).",
+            description: "Reconoce cadenas que comienzan con cero o más 'a', seguidas de una secuencia de 'b' y 'c' con una cantidad impar de 'c' (sólo minúsculas).",
             initialState: "q0",
             acceptingStates: new string[] { "q2" },
             transitions: new Transition[]
@@ -16,7 +16,8 @@ namespace TpSintaxisSemantica
                 new Transition("q1", 'c', "q2"),
                 new Transition("q2", 'b', "q2"),
                 new Transition("q2", 'c', "q1")
-            })
+            },
+            condition: "con n ≥ 0 ∧ w ∈ {b,c}∗ ∧ |w|_c = 2k+1 ∧ k ≥ 0")
         {
         }
     }
