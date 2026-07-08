@@ -6,6 +6,8 @@ namespace TpSintaxisSemantica
     {
         string Name { get; }
         string Description { get; }
+        // condicion formal del lenguaje (ej: "con n ≥ 1 ∧ p ≥ 0"), vacia si no aplica
+        string Condition { get; }
         bool Recognize(string input);
     }
 }

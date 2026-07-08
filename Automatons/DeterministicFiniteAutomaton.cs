@@ -21,6 +21,7 @@ namespace TpSintaxisSemantica
     {
         public string Name { get; }
         public string Description { get; }
+        public string Condition { get; }
 
         // el estado inicial
         private readonly string _initialState;
@@ -34,10 +35,12 @@ namespace TpSintaxisSemantica
             string description,
             string initialState,
             string[] acceptingStates,
-            Transition[] transitions)
+            Transition[] transitions,
+            string condition = "")
         {
             Name = name;
             Description = description;
+            Condition = condition;
             _initialState = initialState;
             _acceptingStates = acceptingStates;
             _transitions = transitions;
